@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB COUTURE | High-End Moroccan Traditional Fashion</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --emerald: #063b31;
+            --gold: #C5A059;
+            --off-white: #FAF9F6;
+            --text-dark: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .couture-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Custom Preloader --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--emerald);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-logo {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--gold);
+            transform: rotate(45deg);
+            animation: embroideryPulse 2s infinite ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-logo::after {
+            content: 'AB';
+            transform: rotate(-45deg);
+            color: var(--gold);
+            font-family: 'Playfair Display';
+            font-size: 1.5rem;
+        }
+
+        @keyframes embroideryPulse {
+            0% { transform: rotate(45deg) scale(1); border-width: 2px; }
+            50% { transform: rotate(225deg) scale(1.2); border-width: 5px; }
+            100% { transform: rotate(405deg) scale(1); border-width: 2px; }
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(6, 59, 49, 0.95);
+            padding: 10px 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 1.8rem;
+            text-decoration: none;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: var(--off-white);
+            text-decoration: none;
+            margin-left: 30px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            color: var(--off-white);
+            cursor: pointer;
+        }
+
+        .cart-count {
+            background: var(--gold);
+            color: var(--emerald);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px; right: -10px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-attachment: fixed;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+
+        .btn-gold {
+            padding: 15px 40px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* --- Collections Section --- */
+        .section-padding { padding: 100px 10%; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--emerald);
+        }
+
+        .section-title p {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            position: relative;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .product-image {
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .quick-add {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            background: var(--emerald);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-card:hover .quick-add {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .product-price {
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .stock-tag {
+            font-size: 0.7rem;
+            color: #d9534f;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* --- Cart Drawer --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 400px; height: 100%;
+            background: white;
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-overlay.active { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .cart-item img { width: 70px; height: 90px; object-fit: cover; }
+
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* --- Mohammedia Location --- */
+        .location-banner {
+            background: var(--emerald);
+            color: var(--off-white);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .location-info { flex: 1; padding: 60px; min-width: 300px; }
+        .location-map { flex: 1; min-width: 300px; height: 400px; filter: grayscale(1) invert(1); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            header { padding: 20px; }
+            .cart-overlay { width: 100%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo"></div>
+        <p style="color: var(--gold); margin-top: 20px; letter-spacing: 5px;">AB COUTURE</p>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <a href="#" class="logo">AB COUTURE</a>
+        <nav>
+            <a href="#collections">Collections</a>
+            <a href="#about">The Craftsmanship</a>
+            <a href="#location">Boutique</a>
+            <a href="#shipping">Global Shipping</a>
+        </nav>
+        <div class="nav-icons">
+            <div style="position: relative;" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag fa-lg"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+            <i class="fas fa-search fa-lg"></i>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <p style="letter-spacing: 5px; text-transform: uppercase;">Heritage from Mohammedia</p>
+            <h1>The Majestic Kaftan</h1>
+            <a href="#collections" class="btn-gold">Discover the Craftsmanship</a>
+        </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section-padding" id="collections">
+        <div class="section-title" data-aos="fade-down">
+            <p>Hand-Stitched Excellence</p>
+            <h2>Royal Collections</h2>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card" data-aos="fade-up">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=800" alt="Sultana Caftan">
+                    <button class="quick-add" onclick="addToCart('Sultana Royal Caftan', 7500, 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=800')">Quick Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Sultana Royal Caftan</h3>
+                    <p class="product-price">7,500 DH</p>
+                    <p class="stock-tag">Only 2 pieces left</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&q=80&w=800" alt="Modern Takchita">
+                    <button class="quick-add" onclick="addToCart('Emerald Velvet Takchita', 5200, 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&q=80&w=800')">Quick Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Emerald Velvet Takchita</h3>
+                    <p class="product-price">5,200 DH</p>
+                    <p class="stock-tag">Limited Edition</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&q=80&w=800" alt="Casual Djellaba">
+                    <button class="quick-add" onclick="addToCart('Pure Silk Djellaba', 2800, 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&q=80&w=800')">Quick Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Pure Silk Djellaba</h3>
+                    <p class="product-price">2,800 DH</p>
+                    <p class="stock-tag">Best Seller</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-banner" id="location">
+        <div class="location-info" data-aos="fade-right">
+            <h2 class="couture-font" style="font-size: 2.5rem; margin-bottom: 20px;">The Mohammedia Boutique</h2>
+            <p style="margin-bottom: 30px; opacity: 0.8;">Experience the luxury in person. Our master artisans are based in the heart of Mohammedia, creating masterpieces that travel the world.</p>
+            <p><i class="fas fa-map-marker-alt"></i> Boulevard Moulay Youssef, Mohammedia, Morocco</p>
+            <p><i class="fas fa-globe"></i> Global Shipping from Mohammedia to your doorstep.</p>
+            <br>
+            <div style="background: rgba(197, 160, 89, 0.2); padding: 10px; border-left: 3px solid var(--gold); font-size: 0.8rem;">
+                <i class="fas fa-truck"></i> FREE DHL SHIPPING ON ORDERS OVER 10,000 DH
+            </div>
+        </div>
+        <iframe class="location-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53162.77943567083!2d-7.4228965!3d33.6841795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7b6e9a8f4c08d%3A0x67394d2105e466b0!2sMohammedia!5e0!3m2!1sen!2sma!4v1690000000000!5m2!1sen!2sma" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-drawer">
+        <div class="cart-header">
+            <h2 class="couture-font">Your Selection</h2>
+            <i class="fas fa-times fa-lg" style="cursor: pointer;" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items-list">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold;">
+                <span>Total:</span>
+                <span id="cart-total-price">0 DH</span>
+            </div>
+            <button class="btn-gold" style="width: 100%; background: var(--emerald); color: white;" onclick="initiateCheckout()">Secure Checkout</button>
+            <div style="margin-top: 20px; text-align: center; display: flex; justify-content: center; gap: 10px; font-size: 1.2rem; color: #888;">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fas fa-money-bill-wave" title="Cash on Delivery"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 1500);
+        });
+
+        // Header Scroll Effect
+        window.onscroll = function() {
+            const header = document.getElementById('main-header');
+            if (window.pageYOffset > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        };
+
+        // E-commerce Logic
+        let cart = [];
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+
+        function toggleCart() {
+            cartDrawer.classList.toggle('active');
+        }
+
+        function addToCart(name, price, img) {
+            cart.push({ name, price, img });
+            updateCartUI();
+            if(!cartDrawer.classList.contains('active')) toggleCart();
+            
+            // Temu-style feedback
+            showToast(`Added ${name} to your collection`);
+        }
+
+        function updateCartUI() {
+            cartCount.innerText = cart.length;
+            cartItemsList.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItemsList.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div style="flex-grow: 1;">
+                            <h4 style="font-size: 0.9rem;">${item.name}</h4>
+                            <p style="color: var(--gold);">${item.price} DH</p>
+                        </div>
+                        <i class="fas fa-trash-alt" style="color: #ccc; cursor: pointer;" onclick="removeFromCart(${index})"></i>
+                    </div>
+                `;
+            });
+
+            cartTotalPrice.innerText = total.toLocaleString() + ' DH';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+                background: var(--emerald); color: white; padding: 12px 30px;
+                border-radius: 30px; border: 1px solid var(--gold); z-index: 3000;
+                font-size: 0.8rem; letter-spacing: 1px;
+            `;
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function initiateCheckout() {
+            if(cart.length === 0) {
+                alert("Your bag is empty.");
+                return;
+            }
+            alert("Redirecting to our secure Moroccan Payment Gateway (CMI)...");
+        }
+    </script>
+</body>
+</html>
